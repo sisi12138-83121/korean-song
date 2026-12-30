@@ -115,6 +115,12 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 <script src="audio8.js"></script>
 <script src="audio9.js"></script>
 <script src="audio10.js"></script>
+<script src="words1.js"></script>
+<script src="words2.js"></script>
+<script src="words3.js"></script>
+<script src="words4.js"></script>
+<script src="words5.js"></script>
+<script src="words6.js"></script>
 <script>for(var i=0;i<AUDIOS.length;i++){AUDIOS[i]=AUDIOS[i].replace('data:application/octet-stream','data:audio/mpeg');}</script>
 <script>
 var LINES = [
@@ -314,7 +320,7 @@ LINES.forEach(function(L, idx){
   }).join(' ');
   var wordsHtml = L.words.map(function(w, wi){
     /* 一行一个词：▶ 韩文 罗马音 谐音 词义同行排，装不下自然换行 */
-    return '<button class="word" style="--wc:var(--c'+(wi%7)+')" data-audio="assets/audio/'+w[1]+'.mp3" aria-label="听「'+w[0]+'」的发音">'
+    return '<button class="word" style="--wc:var(--c'+(wi%7)+')" data-audio="'+w[1]+'" aria-label="听「'+w[0]+'」的发音">'
       + '<span class="wrow"><span class="wplayicon" aria-hidden="true">▶</span>'
       + '<span class="wko ko">'+w[0]+'<sup>'+(wi+1)+'</sup></span>'
       + '<span class="wrr">'+w[2]+'</span>'
@@ -354,7 +360,7 @@ LINES.forEach(function(L, idx){
     });
   });
   card.querySelectorAll('.word').forEach(function(w){
-    w.addEventListener('click', function(){ play(w.getAttribute('data-audio'), 0.85, w); });
+    w.addEventListener('click', function(){ play(WORDAUDIO[w.getAttribute('data-audio')], 0.85, w); });
   });
   card.querySelector('[data-act="original"]').addEventListener('click', function(){
     play(L.original, 1, this);
