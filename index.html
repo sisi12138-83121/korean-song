@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>《그걸로도 충분해요》韩语跟唱学习 · 整首</title>
+<style>
+:root{
+  --bg:#101527; --panel:#1a2138; --panel2:#222b47; --ink:#f2ecdf; --muted:#a9b2cc;
+  --amber:#f5b95f; --amber-ink:#2a1c05; --teal:#6fd3c5; --teal-ink:#06231f;
+  --rose:#f28b82; --line:#333e61; --chip:#262f4e; --wnum-ink:#141a2e;
+  --c0:#f5b95f; --c1:#6fd3c5; --c2:#f28b82; --c3:#9db4ff; --c4:#c3a6ff; --c5:#8fd98a; --c6:#ffb3d9;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#eef0f7; --panel:#ffffff; --panel2:#f2f4fa; --ink:#1c2338; --muted:#5b6580;
+    --amber:#a86a00; --amber-ink:#ffffff; --teal:#0e7c6f; --teal-ink:#ffffff;
+    --rose:#c2413a; --line:#d8dcea; --chip:#eef0f7; --wnum-ink:#ffffff;
+    --c0:#a86a00; --c1:#0e7c6f; --c2:#c2413a; --c3:#3157c9; --c4:#6d3fc0; --c5:#2e7d32; --c6:#b03a72; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+main{max-width:640px;margin:0 auto;padding:12px 10px 56px}
+.ko{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+.hero{padding:6px 2px 4px}
+.hero .song{font-size:13px;color:var(--muted)}
+.hero .song .ko{color:var(--ink);font-weight:600}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.card-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.step{font-size:12.5px;color:var(--amber);font-weight:700;margin-right:auto;padding-left:2px;white-space:nowrap}
+.pill{min-height:34px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);
+  background:var(--chip);color:var(--ink);font-size:13px;line-height:1.2;white-space:nowrap}
+.pill.playing{background:var(--amber);color:var(--amber-ink);border-color:transparent;font-weight:700}
+.btn-original{background:var(--teal);color:var(--teal-ink);border-color:transparent;font-weight:700}
+.btn-original.playing{background:var(--teal);color:var(--teal-ink);outline:2px solid var(--amber);outline-offset:1px}
+.approx-toggle[aria-pressed="true"]{color:var(--amber);border-color:var(--amber);background:transparent}
+.approx-toggle[aria-pressed="false"]{color:var(--muted);text-decoration:line-through}
+.lyric{font-size:20px;line-height:1.45;font-weight:700;margin:9px 0 0}
+.lyric .lw{white-space:nowrap;border-bottom:2px solid var(--wc);padding-bottom:1px}
+.lyric .lw sup{font-size:10px;font-weight:800;color:var(--wc);margin-left:1px}
+.approx.hidden-approx{display:none}
+.trans{font-size:14px;color:var(--muted);margin:5px 0 0;line-height:1.5}
+.chunk{background:var(--panel2);border-radius:10px;padding:8px 10px;margin-top:8px}
+.chunk .capprox{display:block;font-size:15px;font-weight:700;line-height:1.55;word-break:keep-all}
+.chunk .capprox.hidden-approx{display:none}
+.chunk .crr-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:2px}
+.chunk .crr{color:var(--teal);font-size:12.5px;line-height:1.5;min-width:0}
+.chunk .clegend{flex:none;font-size:11px;color:var(--muted)}
+.chunk .bar{color:var(--rose);font-weight:800;padding:0 2px}
+.words{margin-top:8px;border-top:1px solid var(--line)}
+.word{display:block;width:100%;min-width:0;background:transparent;color:var(--ink);
+  border:0;border-bottom:1px solid var(--line);border-radius:8px;
+  text-align:left;padding:8px 6px}
+.wrow{display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 7px;min-width:0}
+.wplayicon{flex:none;align-self:flex-start;margin-top:2px;width:19px;height:19px;border-radius:50%;border:1.5px solid var(--wc);color:var(--wc);
+  font-size:9px;display:inline-flex;align-items:center;justify-content:center;padding-left:1px}
+.word .wko{font-size:17px;font-weight:700;line-height:1.3;white-space:nowrap}
+.word .wko sup{font-size:10px;font-weight:800;color:var(--wc);margin-left:2px}
+.word .wrr{color:var(--muted);font-size:12px;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.word .wapprox{font-size:13.5px;font-weight:600;line-height:1.45;white-space:nowrap}
+.word .wzh{color:var(--muted);font-size:13px;line-height:1.5;flex:1 1 150px;min-width:0}
+.word .wtip{display:block;margin:3px 0 0 26px;font-size:12px;color:var(--muted);line-height:1.55}
+.word .wtip b{color:var(--amber)}
+.word.playing{background:var(--chip)}
+.word.playing .wplayicon{background:var(--wc);color:var(--wnum-ink)}
+.learned-toggle{color:var(--muted)}
+.learned-toggle[aria-pressed="true"]{background:var(--teal);color:var(--teal-ink);border-color:transparent;font-weight:700}
+#progressBar{position:fixed;left:0;right:0;bottom:0;height:4px;background:var(--line);z-index:50;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+#progressFill{height:100%;width:0;background:var(--teal);transition:width .3s ease}
+#progressLabel{position:fixed;right:10px;z-index:50;font-size:11px;line-height:1;color:var(--ink);
+  background:color-mix(in srgb,var(--panel) 78%,transparent);border:1px solid var(--line);
+  border-radius:999px;padding:4px 8px;pointer-events:none;
+  bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media (max-width:480px){
+  .card-head{gap:4px}
+  .pill{padding:5px 7px;font-size:12.5px}
+}
+@media (max-width:360px){
+  .lyric{font-size:19px}
+  .word .wko{font-size:16.5px}
+}
+@media (min-width:641px){
+  main{padding-top:18px}
+  .card{padding:14px 16px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="song">San E《<span class="ko">그걸로도 충분해요</span>》(Feat. 수안) · 整首 / 共 54 句</div>
+  </header>
+
+  <div id="lines"></div>
+
+
+</main>
+<div id="progressLabel" aria-live="polite">已学 0/54</div>
+<div id="progressBar" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="54" aria-valuenow="0"><div id="progressFill"></div></div>
+<audio id="player" preload="none"></audio>
+
+<script src="audio1.js"></script>
+<script src="audio2.js"></script>
+<script src="audio3.js"></script>
+<script src="audio4.js"></script>
+<script src="audio5.js"></script>
+<script src="audio6.js"></script>
+<script src="audio7.js"></script>
+<script src="audio8.js"></script>
+<script src="audio9.js"></script>
+<script src="audio10.js"></script>
+<script>
+var LINES = [
+{
+  trans:"像那渐渐变淡的灯光一样，什么话都不需要。",
+  audio:AUDIOS[0],
+  original:AUDIOS[1],
+  chunkApprox:"希米嘿吉嫩 则 不必戳漏姆~ <span class='bar'>/</span> 阿木 马儿都 <span class='bar'>/</span> 必廖 呃(堵)嗖",
+  chunkRr:"huimihaejineun jeo bulbitcheoreom~ / amu maldo / piryo eopsseo",
+  chunkNote:"前半句一口气唱完，在「戳漏姆」上轻轻拖长再换气；「阿木 马儿都」压低、放轻；「必廖 呃嗖」干脆收尾，不要拖。",
+  words:[
+    ["희미해지는","w_huimi","huimihaejineun","希米嘿吉嫩","正在变淡的（原形「变得黯淡」＋ -는，修饰后面的灯光）","<b>嘴型</b> 开头嘴唇扁平、不要噘嘴，接近轻声的「希」。"],
+    ["저","w_jeo","jeo","则","那（指远处的东西）","<b>嘴型</b> 嘴巴半开，舌尖不卷，在「则」和「啧」之间。"],
+    ["불빛처럼","w_bulbit","bulbitcheoreom","不(收)必(收)戳漏姆","像灯光一样（불빛 灯光 ＋ 처럼 像……一样）","<b>易错</b> 前两个收音堵住不发声（不是儿化音），「戳漏姆」拖长再换气。"],
+    ["아무","w_amu","amu","阿木","任何（常和否定句连用）",""],
+    ["말도","w_maldo","maldo","马儿都","话也／都（말 话 ＋ 도 也）→ 和前一词连起来：任何话都",""],
+    ["필요","w_piryo","piryo [피료]","必廖","需要","<b>嘴型</b> 读 [피료]：舌尖轻弹带出「廖」。"],
+    ["없어","w_eopseo","eopsseo [업써]","呃(堵)嗖(紧)","没有 → 和前一词连起来：不需要","<b>最易错</b> 读 [업써]：双唇先堵住，再紧紧发后半截。"]
+  ]
+},
+{
+  trans:"就像现在这样，留在我身边吧。",
+  audio:AUDIOS[2],
+  original:AUDIOS[3],
+  chunkApprox:"吉根(闭唇) 依带漏 <span class='bar'>/</span> 觉贴 依嗖(紧)啄~",
+  chunkRr:"jigeum idaero / gyeote isseojwo~",
+  chunkNote:"这是全段的情感落点：前半平稳推进，最后一个词拖长、放软，像一句轻轻的请求，不要唱得用力。",
+  words:[
+    ["지금","w_jigeum","jigeum","吉根(闭唇收)","现在","<b>嘴型</b> 结尾双唇闭紧收尾，像「根」但要闭嘴。"],
+    ["이대로","w_idaero","idaero","依带漏","就这样、照现在这样",""],
+    ["곁에","w_gyeote","gyeote [겨테]","觉贴(连音)","在身边（곁 身边 ＋ 에 在）","<b>连音</b> 读 [겨테]，一口气带过去。"],
+    ["있어줘","w_isseojwo","isseojwo [이써줘]","依嗖(紧)啄","请留下来（있다 在／留 ＋ -어 줘 请为我……）","<b>易错</b> 开头紧音、短促有力；结尾噘嘴由圆到开，拖长放软。"]
+  ]
+},
+{
+  trans:"熬过辛苦的一天，到了夜晚……",
+  audio:AUDIOS[4],
+  original:AUDIOS[5],
+  chunkApprox:"辛(闭唇)登 哈漏 <span class='bar'>/</span> 波内够 <span class='bar'>/</span> 巴米 对面…（悬住）",
+  chunkRr:"himdeun haru / bonaego / bami doemyeon…",
+  chunkNote:"这句是「悬着」的半句话：唱到最后不要落下来，音高和气息都悬住，自然滑进下一句的「贺木嘿啄」。",
+  words:[
+    ["힘든 하루","w_himdeun","himdeun haru","辛(闭唇收)登 哈漏","辛苦的一天（힘들다 辛苦的 → 힘든 修饰 하루 一天）","<b>嘴型</b> 开头双唇闭紧收尾；中间音不送气、轻而短。"],
+    ["보내고","w_bonaego","bonaego","波内够","度过之后（보내다 度过 ＋ -고 ……之后）",""],
+    ["밤이","w_bami","bami [바미]","巴米(连音)","夜晚（밤 夜晚 ＋ 이 主语标记）","<b>连音</b> 读 [바미]，不要断开。"],
+    ["되면","w_doemyeon","doemyeon","对(噘圆)面(收)","当……时（되다 到了 ＋ -면 当……时）","<b>嘴型</b> 开头噘圆更短；结尾舌尖抵上齿收住，唱完悬住。"]
+  ]
+},
+{
+  trans:"就会变得空虚。",
+  audio:AUDIOS[6],
+  original:AUDIOS[7],
+  chunkApprox:"贺木 嘿啄~（拉长下沉，留一拍空白）",
+  chunkRr:"heomuhaejyeo~",
+  chunkNote:"只有一个词，却是这一段的句号：前半轻起，后半拉长下沉，唱出「泄气」的感觉，然后留一拍空白。",
+  words:[
+    ["허무해져","w_heomu","heomuhaejyeo","贺木嘿啄","变得空虚（原形「变得空虚」；-어져 表示变得……）","<b>嘴型</b> 开头放松送气像叹气；结尾是滑音，轻、连、拖，不噘圆。"]
+  ]
+},
+{
+  trans:"哪怕装作若无其事地笑出来，",
+  audio:AUDIOS[8],
+  original:AUDIOS[9],
+  chunkApprox:"阿木 伊儿(收) 呃(堵)得(紧) <span class='bar'>/</span> 乌嗖巴都",
+  chunkRr:"amu il eopdeut / useobwado",
+  chunkNote:"rap 的第一句：节奏比前面快，四个词一口气推进，结尾不拖长，马上接下一句。",
+  words:[
+    ["아무","w_amu","amu","阿木","任何（这里指任何事）",""],
+    ["일","w_il","il","伊儿(收)","事、事情","<b>嘴型</b> 结尾舌尖抵上齿收住，不要读成儿化音。"],
+    ["없듯","w_eopdeut","eopdeut [업뜯]","呃(堵)得(紧)","像没有一样（없다 没有 ＋ -듯 像……一样）","<b>最易错</b> 读 [업뜯]：双唇先堵住，后半截紧音、短促。"],
+    ["웃어봐도","w_useobwado","useobwado [우서봐도]","乌嗖巴都","即使试着笑（웃다 笑 ＋ -어 보다 试着 ＋ -아도 即使）","<b>连音</b> 读 [우서봐도]，一口气带过去；结尾轻收不拖长。"]
+  ]
+},
+{"trans": "只剩一声叹息。", "audio": AUDIOS[10], "original": AUDIOS[11], "chunkApprox": "韩(收)苏木(闭唇)慢(收)~", "chunkRr": "hansumman~", "words": [["한숨만", "w_hansumman", "hansumman", "韩(收)苏木(闭唇)慢(收)", "只有叹息（한숨 叹息＋만 只有）", "<b>嘴型</b> 中间双唇闭紧，结尾舌尖抵上齿收住。"]]},
+{"trans": "你过得怎么样？", "audio": AUDIOS[12], "original": AUDIOS[13], "chunkApprox": "嫩(收) 呃带(紧)嗖", "chunkRr": "neon eottaesseo", "words": [["넌", "w_neon", "neon", "嫩(收)", "你（너는 的缩略）", ""], ["어땠어", "w_eottaesseo", "eottaesseo [어때써]", "呃带(紧)嗖", "怎么样了、过得怎么样", "<b>易错</b> 读 [어때써]：中间紧音，短促有力。"]]},
+{"trans": "我有点累，不过没什么大不了的，就是想你。", "audio": AUDIOS[14], "original": AUDIOS[15], "chunkApprox": "难(收) 宗(闭唇) 辛(闭唇)得漏嗖(紧) <span class='bar'>/</span> 别(收)跟(收) 阿尼亚 <span class='bar'>/</span> 波够 希坡", "chunkRr": "nan jom himdeureosseo / byeolgeon anya / bogo sipeo", "words": [["난", "w_nan", "nan", "难(收)", "我（나는 的缩略）", ""], ["좀", "w_jom", "jom", "宗(闭唇收)", "有点、稍微", "<b>嘴型</b> 结尾双唇闭紧收尾。"], ["힘들었어", "w_himdeureosseo", "himdeureosseo [힘드러써]", "辛(闭唇)得漏嗖(紧)", "很累、辛苦了", "<b>连音</b> 读 [힘드러써]，一口气带过去。"], ["별건", "w_byeolgeon", "byeolgeon", "别(收)跟(收)", "没什么大不了的事", "<b>嘴型</b> 两个收音都堵住不发声。"], ["아냐", "w_anya", "anya", "阿尼亚", "不是（아니야 的口语缩略）", ""], ["보고 싶어", "w_bogo_sipeo", "bogo sipeo [보고 시퍼]", "波够 希坡", "想见你、想念", "<b>连音</b> 싶어 读 [시퍼]。"]]},
+{"trans": "思念像潮水一样涌来。", "audio": AUDIOS[16], "original": AUDIOS[17], "chunkApprox": "木儿(收)米儿(收)得(紧收) 米廖哇 哥里乌木(闭唇)~", "chunkRr": "mulmildeut millyeowa geurium~", "words": [["물밀듯", "w_mulmildeut", "mulmildeut [물밀뜯]", "木儿(收)米儿(收)得(紧收)", "像潮水涌来一样", "<b>易错</b> 读 [물밀뜯]：结尾紧音堵住。"], ["밀려와", "w_millyeowa", "millyeowa", "米廖哇", "涌过来", ""], ["그리움", "w_geurium", "geurium", "哥里乌木(闭唇收)", "思念", "<b>嘴型</b> 结尾双唇闭紧收尾。"]]},
+{"trans": "辛苦了。", "audio": AUDIOS[18], "original": AUDIOS[19], "chunkApprox": "够生(收)嘿嗖(紧)", "chunkRr": "gosaenghaesseo", "words": [["고생했어", "w_gosaenghaesseo", "gosaenghaesseo [고생해써]", "够生(收)嘿嗖(紧)", "辛苦了", "<b>易错</b> 结尾紧音，短促收住。"]]},
+{"trans": "那小小的一句话，成了大大的安慰。", "audio": AUDIOS[20], "original": AUDIOS[21], "chunkApprox": "哥 啄哥慢(收) 韩(收)马迪诶 <span class='bar'>/</span> 坑(收) 威漏嘎 对(噘圆)", "chunkRr": "geu jogeuman hanmadie / keun wiroga dwae", "words": [["그", "w_geu", "geu", "哥", "那", "<b>嘴型</b> 嘴唇扁平，不要噘嘴。"], ["조그만", "w_jogeuman", "jogeuman", "啄哥慢(收)", "小小的", ""], ["한마디에", "w_hanmadie", "hanmadie", "韩(收)马迪诶", "一句话里（한마디 一句话＋에）", ""], ["큰", "w_keun", "keun", "坑(收)", "大的", "<b>嘴型</b> 开头送气，气流冲一点。"], ["위로가", "w_wiroga", "wiroga", "威漏嘎", "安慰（위로＋가）", ""], ["돼", "w_dwae", "dwae", "对(噘圆)", "成为、变成", "<b>嘴型</b> 噘圆嘴唇，短促发完。"]]},
+{"trans": "我的心全都得到了补偿。", "audio": AUDIOS[22], "original": AUDIOS[23], "chunkApprox": "内 马米 某都 波桑(鼻收)伊 对(噘圆)", "chunkRr": "nae mami modu bosangi dwae", "words": [["내", "w_nae", "nae", "内", "我的", ""], ["맘이", "w_mami", "mami [마미]", "马米", "心（맘＋이）", "<b>连音</b> 读 [마미]，不要断开。"], ["모두", "w_modu", "modu", "某都", "全部", ""], ["보상이", "w_bosangi", "bosangi", "波桑(鼻收)伊", "补偿、回报（보상＋이）", ""], ["돼", "w_dwae", "dwae", "对(噘圆)", "成为", ""]]},
+{"trans": "想安稳地靠着肩膀沉沉睡去。", "audio": AUDIOS[24], "original": AUDIOS[25], "chunkApprox": "吉亲(收) 呃盖(紧) 贡(收)尼 机带 <span class='bar'>/</span> 扎木(闭唇)得儿(收)够帕", "chunkRr": "jichin eokkae gonhi gidae / jamdeulgopa", "words": [["지친", "w_jichin", "jichin", "吉亲(收)", "疲惫的", ""], ["어깨", "w_eokkae", "eokkae", "呃盖(紧)", "肩膀", "<b>易错</b> 中间紧音，短促有力。"], ["곤히", "w_gonhi", "gonhi [곤니]", "贡(收)尼", "安稳地、沉沉地", "<b>易错</b> 读 [곤니]。"], ["기대", "w_gidae", "gidae", "机带", "靠着", ""], ["잠들고파", "w_jamdeulgopa", "jamdeulgopa", "扎木(闭唇)得儿(收)够帕", "想睡着（잠들다 睡着＋-고파 想）", "<b>嘴型</b> 开头双唇闭紧，结尾送气。"]]},
+{"trans": "每当我想放下一切的时候，", "audio": AUDIOS[26], "original": AUDIOS[27], "chunkApprox": "内廖诺阔(送气)坡儿(收) 带(紧)马达", "chunkRr": "naeryeonokopeul ttaemada", "words": [["내려놓고플", "w_naeryeonokopeul", "naeryeonokopeul [내려노코플]", "内廖诺阔(送气)坡儿(收)", "想放下的时候（내려놓다 放下＋-고프- 想）", "<b>易错</b> 读 [내려노코플]：中间送气。"], ["때마다", "w_ttaemada", "ttaemada", "带(紧)马达", "每当……时", "<b>易错</b> 开头紧音。"]]},
+{"trans": "那成为我力量的声音，", "audio": AUDIOS[28], "original": AUDIOS[29], "chunkApprox": "希米 对(噘圆)嫩(收) 哥 木(收)嗖(紧)里", "chunkRr": "himi doeneun geu moksori", "words": [["힘이", "w_himi", "himi [히미]", "希米", "力量（힘＋이）", "<b>连音</b> 读 [히미]。"], ["되는", "w_doeneun", "doeneun", "对(噘圆)嫩(收)", "成为……的", ""], ["그", "w_geu", "geu", "哥", "那", ""], ["목소리", "w_moksori", "moksori [목쏘리]", "木(收)嗖(紧)里", "声音", "<b>易错</b> 读 [목쏘리]：中间紧音。"]]},
+{"trans": "我好想念（那声音）。", "audio": AUDIOS[30], "original": AUDIOS[31], "chunkApprox": "爱 米斯(收) 伊特(收)", "chunkRr": "I miss it", "words": [["I", "w_eng_i", "I", "爱", "我", ""], ["miss", "w_eng_miss", "miss", "米斯(收)", "想念", "<b>嘴型</b> 结尾 s 轻收，不要拖。"], ["it", "w_eng_it", "it", "伊特(收)", "它", "<b>嘴型</b> 结尾 t 堵住不爆破。"]]},
+{"trans": "这颗无法停下的心，朝着某个地方，", "audio": AUDIOS[32], "original": AUDIOS[33], "chunkApprox": "蒙(闭唇)出儿(收) 苏 呃木(闭唇)嫩(收) 依 马额米 <span class='bar'>/</span> 呃丁(鼻收)嘎漏儿(收) 香(鼻收)嘿~", "chunkRr": "meomchul su eomneun i maeumi / eodingareul hyanghae~", "words": [["멈출", "w_meomchul", "meomchul", "蒙(闭唇)出儿(收)", "停下", "<b>嘴型</b> 开头双唇闭紧，中间送气。"], ["수", "w_su", "su", "苏", "能、可以", ""], ["없는", "w_eomneun", "eomneun [엄는]", "呃木(闭唇)嫩(收)", "没有的、无法的", "<b>最易错</b> 读 [엄는]：先闭唇发鼻音。"], ["이", "w_i_word", "i", "依", "这", ""], ["마음이", "w_maeumi", "maeumi [마으미]", "马额米", "心（마음＋이）", "<b>连音</b> 读 [마으미]。"], ["어딘가를", "w_eodingareul", "eodingareul", "呃丁(鼻收)嘎漏儿(收)", "某个地方（어딘가＋를）", ""], ["향해", "w_hyanghae", "hyanghae", "香(鼻收)嘿", "朝向", ""]]},
+{"trans": "我会一步步走近你。", "audio": AUDIOS[34], "original": AUDIOS[35], "chunkApprox": "韩(收) 哥漏木(闭唇)希(紧收) 达嘎嘎儿(收)给", "chunkRr": "han georeumssik dagagalge", "words": [["한", "w_han", "han", "韩(收)", "一", ""], ["걸음씩", "w_georeumssik", "georeumssik [거름씩]", "哥漏木(闭唇)希(紧收)", "一步步地", "<b>易错</b> 结尾紧音堵住收尾。"], ["다가갈게", "w_dagagalge", "dagagalge", "达嘎嘎儿(收)给", "会走近", "<b>嘴型</b> 中间舌尖抵上齿收住，不是儿化音。"]]},
+{"trans": "你也一点点向我走来就好。", "audio": AUDIOS[36], "original": AUDIOS[37], "chunkApprox": "呢都 啄哥木(闭唇)希(紧收) 内给漏 <span class='bar'>/</span> 哦面(收) 对(噘圆)", "chunkRr": "neodo jogeumssik naegero / omyeon dwae", "words": [["너도", "w_neodo", "neodo", "呢都", "你也", ""], ["조금씩", "w_jogeumssik", "jogeumssik", "啄哥木(闭唇)希(紧收)", "一点点地", "<b>易错</b> 结尾紧音堵住收尾。"], ["내게로", "w_naegero", "naegero", "内给漏", "向我这边", ""], ["오면", "w_omyeon", "omyeon", "哦面(收)", "如果来", ""], ["돼", "w_dwae", "dwae", "对(噘圆)", "就好、就可以", ""]]},
+{"trans": "那样就好，仅凭那样就足够了。", "audio": AUDIOS[38], "original": AUDIOS[39], "chunkApprox": "哥哥面(收) 对(噘圆) <span class='bar'>/</span> 哥高儿(收)漏都 冲(收)分(收)嘿", "chunkRr": "geugeomyeon dwae / geugeollodo chungbunhae", "words": [["그거면", "w_geugeomyeon", "geugeomyeon", "哥哥面(收)", "那样的话", ""], ["돼", "w_dwae", "dwae", "对(噘圆)", "就好", ""], ["그걸로도", "w_geugeollodo", "geugeollodo", "哥高儿(收)漏都", "仅凭那个也", "<b>嘴型</b> 中间舌尖抵上齿收住。"], ["충분해", "w_chungbunhae", "chungbunhae", "冲(收)分(收)嘿", "足够", "<b>嘴型</b> 两个收音都堵住不发声。"]]},
+{"trans": "像那渐渐变淡的灯光一样，什么话都不需要。", "audio": AUDIOS[40], "original": AUDIOS[41], "chunkApprox": "希米嘿吉嫩 则 不必戳漏姆~ <span class='bar'>/</span> 阿木 马儿都 <span class='bar'>/</span> 必廖 呃(堵)嗖", "chunkRr": "huimihaejineun jeo bulbitcheoreom~ / amu maldo / piryo eopsseo", "words": [["희미해지는", "w_huimi", "huimihaejineun", "希米嘿吉嫩", "正在变淡的（原形「变得黯淡」＋ -는，修饰后面的灯光）", "<b>嘴型</b> 开头嘴唇扁平、不要噘嘴，接近轻声的「希」。"], ["저", "w_jeo", "jeo", "则", "那（指远处的东西）", "<b>嘴型</b> 嘴巴半开，舌尖不卷，在「则」和「啧」之间。"], ["불빛처럼", "w_bulbit", "bulbitcheoreom", "不(收)必(收)戳漏姆", "像灯光一样（불빛 灯光 ＋ 처럼 像……一样）", "<b>易错</b> 前两个收音堵住不发声（不是儿化音），「戳漏姆」拖长再换气。"], ["아무", "w_amu", "amu", "阿木", "任何（常和否定句连用）", ""], ["말도", "w_maldo", "maldo", "马儿都", "话也／都（말 话 ＋ 도 也）→ 和前一词连起来：任何话都", ""], ["필요", "w_piryo", "piryo [피료]", "必廖", "需要", "<b>嘴型</b> 读 [피료]：舌尖轻弹带出「廖」。"], ["없어", "w_eopseo", "eopsseo [업써]", "呃(堵)嗖(紧)", "没有 → 和前一词连起来：不需要", "<b>最易错</b> 读 [업써]：双唇先堵住，再紧紧发后半截。"]]},
+{"trans": "就像现在这样，留在我身边吧。", "audio": AUDIOS[42], "original": AUDIOS[43], "chunkApprox": "吉根(闭唇) 依带漏 <span class='bar'>/</span> 觉贴 依嗖(紧)啄~", "chunkRr": "jigeum idaero / gyeote isseojwo~", "words": [["지금", "w_jigeum", "jigeum", "吉根(闭唇收)", "现在", "<b>嘴型</b> 结尾双唇闭紧收尾，像「根」但要闭嘴。"], ["이대로", "w_idaero", "idaero", "依带漏", "就这样、照现在这样", ""], ["곁에", "w_gyeote", "gyeote [겨테]", "觉贴(连音)", "在身边（곁 身边 ＋ 에 在）", "<b>连音</b> 读 [겨테]，一口气带过去。"], ["있어줘", "w_isseojwo", "isseojwo [이써줘]", "依嗖(紧)啄", "请留下来（있다 在／留 ＋ -어 줘 请为我……）", "<b>易错</b> 开头紧音、短促有力；结尾噘嘴由圆到开，拖长放软。"]]},
+{"trans": "靠在洒满月光的窗边，彼此凝望。", "audio": AUDIOS[44], "original": AUDIOS[45], "chunkApprox": "达儿(收)必气 内林(收) 昌(鼻收)嘎诶 机带 <span class='bar'>/</span> 嗖漏漏儿(收) 巴拉哇哟~", "chunkRr": "dalbichi naerin changgae gidae / seororeul barabwayo~", "words": [["달빛이", "w_dalbit", "dalbichi [달비치]", "达儿(收)必气", "月光（달빛＋이）", "<b>连音</b> 读 [달비치]，一口气带过去。"], ["내린", "w_naerin", "naerin", "内林(收)", "洒落的", ""], ["창가에", "w_changga", "changgae", "昌(鼻收)嘎诶", "在窗边（창가 窗边＋에）", ""], ["기대", "w_gidae", "gidae", "机带", "靠着", ""], ["서로를", "w_seoro", "seororeul", "嗖漏漏儿(收)", "彼此（서로＋를）", ""], ["바라봐요", "w_barabwa", "barabwayo", "巴拉哇哟", "凝望", "<b>嘴型</b> 中间噘圆嘴唇带出「哇」。"]]},
+{"trans": "对我来说，那样就足够了。", "audio": AUDIOS[46], "original": AUDIOS[47], "chunkApprox": "哥高儿(收)漏都 冲(收)分(收)嘿哟 难(收)~", "chunkRr": "geugeollodo chungbunhaeyo nan~", "words": [["그걸로도", "w_geugeollodo", "geugeollodo", "哥高儿(收)漏都", "仅凭那个也", ""], ["충분해요", "w_chungbunhaeyo", "chungbunhaeyo", "冲(收)分(收)嘿哟", "足够了", ""], ["난", "w_nan", "nan", "难(收)", "我（나는 的缩略）", "<b>嘴型</b> 结尾轻收，拖长放软。"]]},
+{"trans": "黑暗的夜空，全部用你填满。", "audio": AUDIOS[48], "original": AUDIOS[49], "chunkApprox": "呃都温(收) 巴(闭唇)马额漏儿(收) 达 <span class='bar'>/</span> 呢漏 嘎得(收) 拆(送气)哇~", "chunkRr": "eoduun bamhaneureul da / neoro gadeuk chaewo~", "words": [["어두운", "w_eoduun", "eoduun", "呃都温(收)", "黑暗的", ""], ["밤하늘을", "w_bamhaneureul", "bamhaneureul [바마느를]", "巴(闭唇)马额漏儿(收)", "夜空（밤하늘＋을）", "<b>连音</b> 读 [바마느를]。"], ["다", "w_da", "da", "达", "全部", ""], ["너로", "w_neoro", "neoro", "呢漏", "用你、以你", ""], ["가득", "w_gadeuk", "gadeuk", "嘎得(收)", "满满地", "<b>嘴型</b> 结尾堵住不发声。"], ["채워", "w_chaewo", "chaewo", "拆(送气)哇", "填满", "<b>嘴型</b> 开头送气，结尾噘圆。"]]},
+{"trans": "温柔地包围着我，好像我们在一起一样。", "audio": AUDIOS[50], "original": AUDIOS[51], "chunkApprox": "哪儿(收) 坡哥尼 嘎木(闭唇)萨(紧) <span class='bar'>/</span> 哈木(闭唇)给(紧) 因(收)嫩(收) 哥(收) 嘎塔", "chunkRr": "nal pogeunhi gamssa / hamkke inneun geot gata", "words": [["날", "w_nal", "nal", "哪儿(收)", "我（나를 的缩略）", ""], ["포근히", "w_pogeunhi", "pogeunhi [포그니]", "坡哥尼", "温暖柔软地", "<b>连音</b> 读 [포그니]。"], ["감싸", "w_gamssa", "gamssa", "嘎木(闭唇)萨(紧)", "包裹、拥抱", "<b>易错</b> 中间闭唇，后半截紧音。"], ["함께", "w_hamkke", "hamkke", "哈木(闭唇)给(紧)", "一起", "<b>易错</b> 中间闭唇，后半截紧音。"], ["있는", "w_inneun", "inneun [인는]", "因(收)嫩(收)", "在的、有的", "<b>易错</b> 读 [인는]。"], ["것", "w_geot", "geot [걷]", "哥(收)", "样子、事情", "<b>嘴型</b> 结尾堵住不发声。"], ["같아", "w_gata", "gata [가타]", "嘎塔", "好像", "<b>连音</b> 读 [가타]，中间送气。"]]},
+{"trans": "照亮冰冷空气的、温暖的我的光，uh。", "audio": AUDIOS[52], "original": AUDIOS[53], "chunkApprox": "叉(送气)嘎温(收) 贡(鼻收)机 达(紧)斯哈给 <span class='bar'>/</span> 必出(噘圆)啄嫩(收) 卖 来特(收) 呃", "chunkRr": "chagaun gonggi ttaseuhage / bichwojuneun my light uh", "words": [["차가운", "w_chagaun", "chagaun", "叉(送气)嘎温(收)", "冰冷的", "<b>嘴型</b> 开头送气。"], ["공기", "w_gonggi", "gonggi", "贡(鼻收)机", "空气", ""], ["따스하게", "w_ttaseuhage", "ttaseuhage", "达(紧)斯哈给", "温暖地", "<b>易错</b> 开头紧音。"], ["비춰주는", "w_bichwojuneun", "bichwojuneun", "必出(噘圆)啄嫩(收)", "照亮的", "<b>嘴型</b> 中间噘圆嘴唇。"], ["my", "w_eng_my", "my", "卖", "我的", ""], ["light", "w_eng_light", "light", "来特(收)", "光", "<b>嘴型</b> 结尾 t 堵住不爆破。"], ["uh", "w_eng_uh", "uh", "呃", "嗯、啊（语气）", ""]]},
+{"trans": "你是我甜蜜的家。", "audio": AUDIOS[54], "original": AUDIOS[55], "chunkApprox": "优 卖 厚木(闭唇收) 斯威特(收) 厚木(闭唇收)", "chunkRr": "You my home sweet home", "words": [["You", "w_eng_you", "You", "优", "你", ""], ["my", "w_eng_my", "my", "卖", "我的", ""], ["home", "w_eng_home", "home", "厚木(闭唇收)", "家", "<b>嘴型</b> 结尾双唇闭紧收尾。"], ["sweet", "w_eng_sweet", "sweet", "斯威特(收)", "甜蜜的", ""], ["home", "w_eng_home", "home", "厚木(闭唇收)", "家", ""]]},
+{"trans": "没有你，还有什么用。", "audio": AUDIOS[56], "original": AUDIOS[57], "chunkApprox": "尼嘎 呃(堵)苏木(紧闭唇) 木森(收) 嗖勇(鼻收)", "chunkRr": "nega eopseum museun soyong", "words": [["네가", "w_nega", "nega [니가]", "尼嘎", "你（네＋가）", "<b>易错</b> 实际唱 [니가]。"], ["없음", "w_eopseum", "eopseum [업씀]", "呃(堵)苏木(紧闭唇)", "没有（없다 的名词形）", "<b>最易错</b> 读 [업씀]：先堵住，再紧音闭唇收尾。"], ["무슨", "w_museun", "museun", "木森(收)", "什么", ""], ["소용", "w_soyong", "soyong", "嗖勇(鼻收)", "用处", ""]]},
+{"trans": "我像光秃秃的树枝，张开手站着。", "audio": AUDIOS[58], "original": AUDIOS[59], "chunkApprox": "内 昂(鼻收)桑(鼻收)韩(收) 哪木(收)嘎(紧)机 <span class='bar'>/</span> 颂(收) 波儿(收)里够 嗖依嗖(紧)", "chunkRr": "nae angsanghan namutgaji / son beolligo seoisseo", "words": [["내", "w_nae", "nae", "内", "我、我的", ""], ["앙상한", "w_angsanghan", "angsanghan", "昂(鼻收)桑(鼻收)韩(收)", "光秃秃的、瘦骨嶙峋的", ""], ["나뭇가지", "w_namutgaji", "namutgaji [나묻까지]", "哪木(收)嘎(紧)机", "树枝", "<b>易错</b> 中间收音堵住，后半截紧音。"], ["손", "w_son", "son", "颂(收)", "手", ""], ["벌리고", "w_beolligo", "beolligo", "波儿(收)里够", "张开着", ""], ["서있어", "w_seoisseo", "seoisseo [서이써]", "嗖依嗖(紧)", "站着", "<b>易错</b> 结尾紧音。"]]},
+{"trans": "你就像天空，把一切都给我——为什么，", "audio": AUDIOS[60], "original": AUDIOS[61], "chunkApprox": "嫩(收) 马气 哈额儿(收) 嘎塔 <span class='bar'>/</span> 某等(收) 高儿(收) 达 啄尼嘎(紧) 外", "chunkRr": "neon machi haneul gata / modeun geol da junikka why", "words": [["넌", "w_neon", "neon", "嫩(收)", "你", ""], ["마치", "w_machi", "machi", "马气", "就像", ""], ["하늘", "w_haneul", "haneul", "哈额儿(收)", "天空", "<b>嘴型</b> 结尾舌尖抵上齿收住。"], ["같아", "w_gata", "gata [가타]", "嘎塔", "好像", ""], ["모든", "w_modeun", "modeun", "某等(收)", "所有的", ""], ["걸", "w_geol", "geol", "高儿(收)", "东西（것을 的缩略）", ""], ["다", "w_da", "da", "达", "全部", ""], ["주니까", "w_junikka", "junikka", "啄尼嘎(紧)", "因为给予", "<b>易错</b> 结尾紧音。"], ["why", "w_eng_why", "why", "外", "为什么", ""]]},
+{"trans": "今天格外想起你呢？", "audio": AUDIOS[62], "original": AUDIOS[63], "chunkApprox": "哦额儿(收)达(紧)拉 哪 呢儿(收) <span class='bar'>/</span> 优达里 朵(紧)哦里儿(收)嘎(紧)", "chunkRr": "oneulttara na neol / yudalli tteoollilkka", "words": [["오늘따라", "w_oneulttara", "oneulttara", "哦额儿(收)达(紧)拉", "今天格外", "<b>易错</b> 中间紧音。"], ["나", "w_na", "na", "哪", "我", ""], ["널", "w_neol", "neol", "呢儿(收)", "你（너를 的缩略）", ""], ["유달리", "w_yudalli", "yudalli", "优达里", "格外、特别", ""], ["떠올릴까", "w_tteoollilkka", "tteoollilkka", "朵(紧)哦里儿(收)嘎(紧)", "会想起吗", "<b>易错</b> 开头和结尾都是紧音。"]]},
+{"trans": "能改变我的，也只有你一个。", "audio": AUDIOS[64], "original": AUDIOS[65], "chunkApprox": "哪漏儿(收) 边(收)哈给 哈嫩(收) 哥(收)都(紧) <span class='bar'>/</span> 呢 哈哪布(紧)尼亚~", "chunkRr": "nareul byeonhage haneun geotdo / neo hanappunya~", "words": [["나를", "w_nareul", "nareul", "哪漏儿(收)", "我（宾语）", ""], ["변하게", "w_byeonhage", "byeonhage", "边(收)哈给", "改变", ""], ["하는", "w_haneun", "haneun", "哈嫩(收)", "做……的", ""], ["것도", "w_geotdo", "geotdo [걷또]", "哥(收)都(紧)", "这件事也", "<b>易错</b> 读 [걷또]：后半截紧音。"], ["너", "w_neo", "neo", "呢", "你", ""], ["하나뿐야", "w_hanappunya", "hanappunya [하나뿌냐]", "哈哪布(紧)尼亚", "只有……一个", "<b>易错</b> 读 [하나뿌냐]：中间紧音连过去。"]]},
+{"trans": "我不会再隐藏了。", "audio": AUDIOS[66], "original": AUDIOS[67], "chunkApprox": "苏木(闭唇)机机 阿额儿(收)给(紧) 朵 依桑(鼻收)", "chunkRr": "sumgiji aneulge deo isang", "words": [["숨기지", "w_sumgiji", "sumgiji", "苏木(闭唇)机机", "隐藏", "<b>嘴型</b> 开头双唇闭紧。"], ["않을게", "w_aneulge", "aneulge [아늘께]", "阿额儿(收)给(紧)", "不会……", "<b>易错</b> 读 [아늘께]：结尾紧音。"], ["더", "w_deo", "deo", "朵", "再、更", ""], ["이상", "w_isang", "isang", "依桑(鼻收)", "以上（더 이상 不再）", ""]]},
+{"trans": "你也只展现给我看吧。", "audio": AUDIOS[68], "original": AUDIOS[69], "chunkApprox": "呢都 波哟啄 哪诶给慢(收)", "chunkRr": "neodo boyeojwo naegeman", "words": [["너도", "w_neodo", "neodo", "呢都", "你也", ""], ["보여줘", "w_boyeojwo", "boyeojwo", "波哟啄", "给我看、展现", ""], ["나에게만", "w_naegeman", "naegeman", "哪诶给慢(收)", "只对我", ""]]},
+{"trans": "我那样就好，仅凭那样就足够了。", "audio": AUDIOS[70], "original": AUDIOS[71], "chunkApprox": "难(收) 哥哥面(收) 对(噘圆) <span class='bar'>/</span> 哥高儿(收)漏都 冲(收)分(收)嘿", "chunkRr": "nan geugeomyeon dwae / geugeollodo chungbunhae", "words": [["난", "w_nan", "nan", "难(收)", "我", ""], ["그거면", "w_geugeomyeon", "geugeomyeon", "哥哥面(收)", "那样的话", ""], ["돼", "w_dwae", "dwae", "对(噘圆)", "就好", ""], ["그걸로도", "w_geugeollodo", "geugeollodo", "哥高儿(收)漏都", "仅凭那个也", ""], ["충분해", "w_chungbunhae", "chungbunhae", "冲(收)分(收)嘿", "足够", ""]]},
+{"trans": "像那渐渐变淡的灯光一样，什么话都不需要。", "audio": AUDIOS[72], "original": AUDIOS[73], "chunkApprox": "希米嘿吉嫩 则 不必戳漏姆~ <span class='bar'>/</span> 阿木 马儿都 <span class='bar'>/</span> 必廖 呃(堵)嗖", "chunkRr": "huimihaejineun jeo bulbitcheoreom~ / amu maldo / piryo eopsseo", "words": [["희미해지는", "w_huimi", "huimihaejineun", "希米嘿吉嫩", "正在变淡的（原形「变得黯淡」＋ -는，修饰后面的灯光）", "<b>嘴型</b> 开头嘴唇扁平、不要噘嘴，接近轻声的「希」。"], ["저", "w_jeo", "jeo", "则", "那（指远处的东西）", "<b>嘴型</b> 嘴巴半开，舌尖不卷，在「则」和「啧」之间。"], ["불빛처럼", "w_bulbit", "bulbitcheoreom", "不(收)必(收)戳漏姆", "像灯光一样（불빛 灯光 ＋ 처럼 像……一样）", "<b>易错</b> 前两个收音堵住不发声（不是儿化音），「戳漏姆」拖长再换气。"], ["아무", "w_amu", "amu", "阿木", "任何（常和否定句连用）", ""], ["말도", "w_maldo", "maldo", "马儿都", "话也／都（말 话 ＋ 도 也）→ 和前一词连起来：任何话都", ""], ["필요", "w_piryo", "piryo [피료]", "必廖", "需要", "<b>嘴型</b> 读 [피료]：舌尖轻弹带出「廖」。"], ["없어", "w_eopseo", "eopsseo [업써]", "呃(堵)嗖(紧)", "没有 → 和前一词连起来：不需要", "<b>最易错</b> 读 [업써]：双唇先堵住，再紧紧发后半截。"]]},
+{"trans": "就像现在这样，留在我身边吧。", "audio": AUDIOS[74], "original": AUDIOS[75], "chunkApprox": "吉根(闭唇) 依带漏 <span class='bar'>/</span> 觉贴 依嗖(紧)啄~", "chunkRr": "jigeum idaero / gyeote isseojwo~", "words": [["지금", "w_jigeum", "jigeum", "吉根(闭唇收)", "现在", "<b>嘴型</b> 结尾双唇闭紧收尾，像「根」但要闭嘴。"], ["이대로", "w_idaero", "idaero", "依带漏", "就这样、照现在这样", ""], ["곁에", "w_gyeote", "gyeote [겨테]", "觉贴(连音)", "在身边（곁 身边 ＋ 에 在）", "<b>连音</b> 读 [겨테]，一口气带过去。"], ["있어줘", "w_isseojwo", "isseojwo [이써줘]", "依嗖(紧)啄", "请留下来（있다 在／留 ＋ -어 줘 请为我……）", "<b>易错</b> 开头紧音、短促有力；结尾噘嘴由圆到开，拖长放软。"]]},
+{"trans": "靠在洒满月光的窗边，彼此凝望。", "audio": AUDIOS[76], "original": AUDIOS[77], "chunkApprox": "达儿(收)必气 内林(收) 昌(鼻收)嘎诶 机带 <span class='bar'>/</span> 嗖漏漏儿(收) 巴拉哇哟~", "chunkRr": "dalbichi naerin changgae gidae / seororeul barabwayo~", "words": [["달빛이", "w_dalbit", "dalbichi [달비치]", "达儿(收)必气", "月光（달빛＋이）", "<b>连音</b> 读 [달비치]，一口气带过去。"], ["내린", "w_naerin", "naerin", "内林(收)", "洒落的", ""], ["창가에", "w_changga", "changgae", "昌(鼻收)嘎诶", "在窗边（창가 窗边＋에）", ""], ["기대", "w_gidae", "gidae", "机带", "靠着", ""], ["서로를", "w_seoro", "seororeul", "嗖漏漏儿(收)", "彼此（서로＋를）", ""], ["바라봐요", "w_barabwa", "barabwayo", "巴拉哇哟", "凝望", "<b>嘴型</b> 中间噘圆嘴唇带出「哇」。"]]},
+{"trans": "对我来说，那样就足够了。", "audio": AUDIOS[78], "original": AUDIOS[79], "chunkApprox": "哥高儿(收)漏都 冲(收)分(收)嘿哟 难(收)~", "chunkRr": "geugeollodo chungbunhaeyo nan~", "words": [["그걸로도", "w_geugeollodo", "geugeollodo", "哥高儿(收)漏都", "仅凭那个也", ""], ["충분해요", "w_chungbunhaeyo", "chungbunhaeyo", "冲(收)分(收)嘿哟", "足够了", ""], ["난", "w_nan", "nan", "难(收)", "我（나는 的缩略）", "<b>嘴型</b> 结尾轻收，拖长放软。"]]},
+{"trans": "你是我的宇宙，我的休憩之地。", "audio": AUDIOS[80], "original": AUDIOS[81], "chunkApprox": "哥带 内 乌啄 内 须(噘)木(闭唇)特(送气)", "chunkRr": "geudae nae uju nae swimteo", "words": [["그대", "w_geudae", "geudae", "哥带", "你（歌词里称呼对方）", ""], ["내", "w_nae", "nae", "内", "我的", ""], ["우주", "w_uju", "uju", "乌啄", "宇宙", ""], ["내", "w_nae", "nae", "内", "我的", ""], ["쉼터", "w_swimteo", "swimteo", "须(噘)木(闭唇)特(送气)", "休憩之地", "<b>嘴型</b> 开头噘圆，中间闭唇，结尾送气。"]]},
+{"trans": "用言语无法说明的，", "audio": AUDIOS[82], "original": AUDIOS[83], "chunkApprox": "马儿(收)漏 嗖儿(收)明(鼻收) 某塔儿(收)", "chunkRr": "mallo seolmyeong motal", "words": [["말로", "w_mallo", "mallo", "马儿(收)漏", "用言语（말 话＋로）", ""], ["설명", "w_seolmyeong", "seolmyeong", "嗖儿(收)明(鼻收)", "说明、解释", ""], ["못할", "w_motal", "motal [모탈]", "某塔儿(收)", "无法（못하다 的修饰形）", "<b>连音</b> 读 [모탈]，中间送气。"]]},
+{"trans": "想一个一个都分享给你。", "audio": AUDIOS[84], "original": AUDIOS[85], "chunkApprox": "哈哪哈哪 哪努够帕", "chunkRr": "hanahana nanugopa", "words": [["하나하나", "w_hanahana", "hanahana", "哈哪哈哪", "一个一个", ""], ["나누고파", "w_nanugopa", "nanugopa", "哪努够帕", "想分享（나누다 分享＋-고파 想）", "<b>嘴型</b> 结尾送气。"]]},
+{"trans": "会不会太贪心了？", "audio": AUDIOS[86], "original": AUDIOS[87], "chunkApprox": "呢木 坑(收) 哟(收)希(紧)米儿(收)嘎(紧)", "chunkRr": "neomu keun yoksimilkka", "words": [["너무", "w_neomu", "neomu", "呢木", "太、过于", ""], ["큰", "w_keun", "keun", "坑(收)", "大的", ""], ["욕심일까", "w_yoksimilkka", "yoksimilkka [욕씨밀까]", "哟(收)希(紧)米儿(收)嘎(紧)", "会不会是贪心", "<b>易错</b> 读 [욕씨밀까]：中间和结尾紧音。"]]},
+{"trans": "你是我的宇宙，我的休憩之地。", "audio": AUDIOS[88], "original": AUDIOS[89], "chunkApprox": "哥带 内 乌啄 内 须(噘)木(闭唇)特(送气)", "chunkRr": "geudae nae uju nae swimteo", "words": [["그대", "w_geudae", "geudae", "哥带", "你（歌词里称呼对方）", ""], ["내", "w_nae", "nae", "内", "我的", ""], ["우주", "w_uju", "uju", "乌啄", "宇宙", ""], ["내", "w_nae", "nae", "内", "我的", ""], ["쉼터", "w_swimteo", "swimteo", "须(噘)木(闭唇)特(送气)", "休憩之地", "<b>嘴型</b> 开头噘圆，中间闭唇，结尾送气。"]]},
+{"trans": "一直待在这里吧。", "audio": AUDIOS[90], "original": AUDIOS[91], "chunkApprox": "哟机诶 依嗖(紧) 杭(鼻收)桑(鼻收)", "chunkRr": "yeogie isseo hangsang", "words": [["여기에", "w_yeogie", "yeogie", "哟机诶", "在这里", ""], ["있어", "w_isseo", "isseo [이써]", "依嗖(紧)", "在、待着", "<b>易错</b> 紧音，短促有力。"], ["항상", "w_hangsang", "hangsang", "杭(鼻收)桑(鼻收)", "总是、一直", ""]]},
+{"trans": "让你需要时可以停留。", "audio": AUDIOS[92], "original": AUDIOS[93], "chunkApprox": "必廖哈面(收) 某木漏儿(收) 苏 依(收)给(紧)", "chunkRr": "piryohamyeon meomureul su itge", "words": [["필요하면", "w_piryohamyeon", "piryohamyeon [피료하면]", "必廖哈面(收)", "如果需要", "<b>连音</b> 필요 读 [피료]。"], ["머무를", "w_meomureul", "meomureul", "某木漏儿(收)", "停留的", ""], ["수", "w_su", "su", "苏", "能、可以", ""], ["있게", "w_itge", "itge [읻께]", "依(收)给(紧)", "使得可以", "<b>易错</b> 读 [읻께]：结尾紧音。"]]},
+{"trans": "我会成为夜空中的星星。", "audio": AUDIOS[94], "original": AUDIOS[95], "chunkApprox": "巴(闭唇)马额漏诶 别里 对儿(收)给(紧)", "chunkRr": "bamhaneurui byeori doelge", "words": [["밤하늘의", "w_bamhaneurui", "bamhaneurui [바마느레]", "巴(闭唇)马额漏诶", "夜空的（밤하늘＋의）", "<b>连音</b> 读 [바마느레]，结尾的 의 读「诶」。"], ["별이", "w_byeori", "byeori [벼리]", "别里", "星星（별＋이）", "<b>连音</b> 读 [벼리]。"], ["될게", "w_doelge", "doelge [될께]", "对儿(收)给(紧)", "会成为", "<b>易错</b> 读 [될께]：结尾紧音。"]]},
+{"trans": "总是在你这边，用同样的步幅走下去。", "audio": AUDIOS[96], "original": AUDIOS[97], "chunkApprox": "额儿(收) 尼 片诶嗖 嘎吞(收) 波坡(收) 哥(收)给(紧)嗖(紧)", "chunkRr": "neul ne pyeoneseo gateun bopok geotgesseo", "words": [["늘", "w_neul", "neul", "额儿(收)", "总是", ""], ["네", "w_ne_word", "ne [니]", "尼", "你的", "<b>易错</b> 实际唱 [니]。"], ["편에서", "w_pyeoneseo", "pyeoneseo", "片诶嗖", "在……这边（편 这边＋에서）", ""], ["같은", "w_gateun", "gateun [가튼]", "嘎吞(收)", "相同的", "<b>连音</b> 读 [가튼]，中间送气。"], ["보폭", "w_bopok", "bopok", "波坡(收)", "步幅", "<b>嘴型</b> 结尾堵住不发声。"], ["걷겠어", "w_geotgesseo", "geotgesseo [걷께써]", "哥(收)给(紧)嗖(紧)", "会走", "<b>易错</b> 读 [걷께써]：后半截全是紧音。"]]},
+{"trans": "我那样就好，仅凭那样就足够了。", "audio": AUDIOS[98], "original": AUDIOS[99], "chunkApprox": "难(收) 哥哥面(收) 对(噘圆) <span class='bar'>/</span> 哥高儿(收)漏都 冲(收)分(收)嘿", "chunkRr": "nan geugeomyeon dwae / geugeollodo chungbunhae", "words": [["난", "w_nan", "nan", "难(收)", "我", ""], ["그거면", "w_geugeomyeon", "geugeomyeon", "哥哥面(收)", "那样的话", ""], ["돼", "w_dwae", "dwae", "对(噘圆)", "就好", ""], ["그걸로도", "w_geugeollodo", "geugeollodo", "哥高儿(收)漏都", "仅凭那个也", ""], ["충분해", "w_chungbunhae", "chungbunhae", "冲(收)分(收)嘿", "足够", ""]]},
+{"trans": "像远远看得见的那星光一样，请留在那个位置。", "audio": AUDIOS[100], "original": AUDIOS[101], "chunkApprox": "某里 波依嫩(收) 则 别儿(收)必(收)戳漏木(闭唇) <span class='bar'>/</span> 哥 扎里诶 依嗖(紧)啄哟~", "chunkRr": "meolli boineun jeo byeolbitcheoreom / geu jarie isseojwoyo~", "words": [["멀리", "w_meolli", "meolli", "某里", "远远地", ""], ["보이는", "w_boineun", "boineun", "波依嫩(收)", "看得见的", ""], ["저", "w_jeo", "jeo", "则", "那", ""], ["별빛처럼", "w_byeolbitcheoreom", "byeolbitcheoreom", "别儿(收)必(收)戳漏木(闭唇)", "像星光一样（별빛 星光＋처럼）", "<b>嘴型</b> 前两个收音堵住，结尾闭唇。"], ["그", "w_geu", "geu", "哥", "那", ""], ["자리에", "w_jarie", "jarie", "扎里诶", "在位置上（자리 位置＋에）", ""], ["있어줘요", "w_isseojwoyo", "isseojwoyo [이써줘요]", "依嗖(紧)啄哟", "请留下来", "<b>易错</b> 开头紧音，结尾放软拖长。"]]},
+{"trans": "就像现在这样，和我在一起吧。", "audio": AUDIOS[102], "original": AUDIOS[103], "chunkApprox": "吉根(闭唇)戳漏木(闭唇)慢(收) 嘎气 依嗖(紧)啄~", "chunkRr": "jigeumcheoreomman gachi isseojwo~", "words": [["지금처럼만", "w_jigeumcheoreomman", "jigeumcheoreomman", "吉根(闭唇)戳漏木(闭唇)慢(收)", "就像现在这样", "<b>嘴型</b> 两处双唇闭紧收尾。"], ["같이", "w_gachi", "gachi [가치]", "嘎气", "一起", "<b>连音</b> 读 [가치]。"], ["있어줘", "w_isseojwo", "isseojwo [이써줘]", "依嗖(紧)啄", "请留下来", ""]]},
+{"trans": "看着映在窗边的彼此，不会改变的我们。", "audio": AUDIOS[104], "original": AUDIOS[105], "chunkApprox": "昌(鼻收)嘎诶 必亲(收) 嗖漏漏儿(收) 波面 <span class='bar'>/</span> 边(收)哈机 安(收)嫩(收) 乌里", "chunkRr": "changgae bichin seororeul bomyeo / byeonhaji anneun uri", "words": [["창가에", "w_changga", "changgae", "昌(鼻收)嘎诶", "在窗边", ""], ["비친", "w_bichin", "bichin", "必亲(收)", "映照的", ""], ["서로를", "w_seoro", "seororeul", "嗖漏漏儿(收)", "彼此", ""], ["보며", "w_bomyeo", "bomyeo", "波面", "看着", ""], ["변하지", "w_byeonhaji", "byeonhaji", "边(收)哈机", "改变", ""], ["않는", "w_anneun", "anneun [안는]", "安(收)嫩(收)", "不……的", "<b>易错</b> 读 [안는]。"], ["우리", "w_uri", "uri", "乌里", "我们", ""]]},
+{"trans": "对我来说那样就足够了，那样就足够了。", "audio": AUDIOS[106], "original": AUDIOS[107], "chunkApprox": "哥高儿(收)漏都 冲(收)分(收)嘿哟 难(收) <span class='bar'>/</span> 哥高儿(收)漏都 冲(收)分(收)嘿哟~", "chunkRr": "geugeollodo chungbunhaeyo nan / geugeollodo chungbunhaeyo~", "words": [["그걸로도", "w_geugeollodo", "geugeollodo", "哥高儿(收)漏都", "仅凭那个也", ""], ["충분해요", "w_chungbunhaeyo", "chungbunhaeyo", "冲(收)分(收)嘿哟", "足够了", ""], ["난", "w_nan", "nan", "难(收)", "我", ""], ["그걸로도", "w_geugeollodo", "geugeollodo", "哥高儿(收)漏都", "仅凭那个也", ""], ["충분해요", "w_chungbunhaeyo", "chungbunhaeyo", "冲(收)分(收)嘿哟", "足够了", "<b>嘴型</b> 结尾放软，拖长收尾。"]]}
+];
+
+
+var player = document.getElementById('player');
+var currentBtn = null;
+var currentSrc = null;
+
+/* 原唱片段从用户整首录音逐句切出（整段词级转写对齐歌词定切点，
+   每段单独转写验证只含该句完整歌词、不串上下句）。
+   每段只唱一句、自动停，再点停下。 */
+function play(src, rate, btn){
+  if(currentBtn === btn && currentSrc === src && !player.paused){
+    stopPlay();
+    return;
+  }
+  player.pause();
+  if(currentBtn){
+    currentBtn.classList.remove('playing');
+    if(currentBtn.dataset.label) currentBtn.textContent = currentBtn.dataset.label;
+  }
+  currentBtn = btn || null;
+  currentSrc = src;
+  if(currentBtn){
+    currentBtn.classList.add('playing');
+    if(currentBtn.dataset.label) currentBtn.textContent = '■ 停下';
+  }
+  player.src = src;
+  player.preservesPitch = true;
+  player.playbackRate = rate || 1;
+  player.onended = function(){
+    if(currentBtn){
+      currentBtn.classList.remove('playing');
+      if(currentBtn.dataset.label) currentBtn.textContent = currentBtn.dataset.label;
+    }
+    currentBtn = null;
+    currentSrc = null;
+  };
+  var promise = player.play();
+  if(promise && promise.catch) promise.catch(function(){});
+}
+function stopPlay(){
+  player.pause();
+  if(currentBtn){
+    currentBtn.classList.remove('playing');
+    if(currentBtn.dataset.label) currentBtn.textContent = currentBtn.dataset.label;
+  }
+  currentBtn = null;
+  currentSrc = null;
+}
+
+/* 学习进度：每句「学会了」勾选，存 localStorage，底部进度条按已学句数填充 */
+var LEARNED_KEY = 'geugeolrodo-learned-v1';
+var learned = LINES.map(function(){ return false; });
+try{
+  var saved = JSON.parse(localStorage.getItem(LEARNED_KEY) || '[]');
+  if(Array.isArray(saved)) learned = LINES.map(function(_, i){ return !!saved[i]; });
+}catch(e){}
+function renderProgress(){
+  var n = learned.filter(Boolean).length;
+  document.getElementById('progressFill').style.width = (n / LINES.length * 100) + '%';
+  document.getElementById('progressLabel').textContent = '已学 ' + n + '/' + LINES.length;
+  var bar=document.getElementById('progressBar'); bar.setAttribute('aria-valuemax', String(LINES.length)); bar.setAttribute('aria-valuenow', String(n));
+}
+function saveLearned(){
+  try{ localStorage.setItem(LEARNED_KEY, JSON.stringify(learned)); }catch(e){}
+  renderProgress();
+}
+
+var wrap = document.getElementById('lines');
+LINES.forEach(function(L, idx){
+  var card = document.createElement('section');
+  card.className = 'card';
+  var lyricHtml = L.words.map(function(w, wi){
+    return '<span class="lw ko" style="--wc:var(--c'+(wi%7)+')">'+w[0]+'<sup>'+(wi+1)+'</sup></span>';
+  }).join(' ');
+  var wordsHtml = L.words.map(function(w, wi){
+    /* 一行一个词：▶ 韩文 罗马音 谐音 词义同行排，装不下自然换行 */
+    return '<button class="word" style="--wc:var(--c'+(wi%7)+')" data-audio="assets/audio/'+w[1]+'.mp3" aria-label="听「'+w[0]+'」的发音">'
+      + '<span class="wrow"><span class="wplayicon" aria-hidden="true">▶</span>'
+      + '<span class="wko ko">'+w[0]+'<sup>'+(wi+1)+'</sup></span>'
+      + '<span class="wrr">'+w[2]+'</span>'
+      + '<span class="wapprox approx">'+w[3]+'</span>'
+      + '<span class="wzh">'+w[4]+'</span></span>'
+      + (w[5] ? '<span class="wtip">'+w[5]+'</span>' : '')
+      + '</button>';
+  }).join('');
+  card.innerHTML =
+    '<div class="card-head"><span class="step">第 '+(idx+1)+' 句</span>'
+    +   '<button class="pill btn-original" data-act="original" data-label="▶ 原唱">▶ 原唱</button>'
+    +   '<button class="pill" data-act="slow">慢速</button>'
+    +   '<button class="pill" data-act="normal">正常</button>'
+    +   '<button class="pill approx-toggle" data-act="approx" aria-pressed="true" aria-label="本句谐音">谐音</button>'
+    +   '<button class="pill learned-toggle" data-act="learned" aria-pressed="'+learned[idx]+'" aria-label="第 '+(idx+1)+' 句学会了">'+(learned[idx] ? '✓ 学会了' : '○ 学会了')+'</button>'
+    + '</div>'
+    + '<div class="lyric">'+lyricHtml+'</div>'
+    + '<p class="trans">'+L.trans+'</p>'
+    + '<div class="chunk"><span class="capprox approx">'+L.chunkApprox+'</span>'
+    + '<span class="crr-row"><span class="crr">'+L.chunkRr+'</span>'
+    + (idx === 0 ? '<span class="clegend">/ 换气 · ~ 拖长</span>' : '')
+    + '</span></div>'
+    + '<div class="words">'+wordsHtml+'</div>';
+  wrap.appendChild(card);
+
+  card.querySelector('[data-act="slow"]').addEventListener('click', function(){
+    play(L.audio, 0.62, this);
+  });
+  card.querySelector('[data-act="normal"]').addEventListener('click', function(){
+    play(L.audio, 1, this);
+  });
+  card.querySelector('[data-act="approx"]').addEventListener('click', function(){
+    var shown = this.getAttribute('aria-pressed') === 'true';
+    this.setAttribute('aria-pressed', String(!shown));
+    card.querySelectorAll('.approx').forEach(function(el){
+      el.classList.toggle('hidden-approx', shown);
+    });
+  });
+  card.querySelectorAll('.word').forEach(function(w){
+    w.addEventListener('click', function(){ play(w.getAttribute('data-audio'), 0.85, w); });
+  });
+  card.querySelector('[data-act="original"]').addEventListener('click', function(){
+    play(L.original, 1, this);
+  });
+  card.querySelector('[data-act="learned"]').addEventListener('click', function(){
+    learned[idx] = !learned[idx];
+    this.setAttribute('aria-pressed', String(learned[idx]));
+    this.textContent = learned[idx] ? '✓ 学会了' : '○ 学会了';
+    saveLearned();
+  });
+});
+
+renderProgress();
+</script>
+</body>
+</html>
