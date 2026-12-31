@@ -245,7 +245,7 @@ var currentSrc = null;
    每段单独转写验证只含该句完整歌词、不串上下句）。
    每段只唱一句、自动停，再点停下。 */
 async function play(src, rate, btn){
-  if(typeof src==='number'||!src){ await __audioReady; if(typeof src==='number') src=AUDIOS[src]; else if(typeof src==='string'&&src.indexOf('w_')===0) src=WORDAUDIO[src]; }
+  if(typeof src==='number'||!src||(typeof src==='string'&&src.indexOf('w_')===0)){ await __audioReady; if(typeof src==='number') src=AUDIOS[src]; else if(typeof src==='string'&&src.indexOf('w_')===0) src=WORDAUDIO[src]; }
   if(currentBtn === btn && currentSrc === src && !player.paused){
     stopPlay();
     return;
